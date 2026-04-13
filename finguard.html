@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinGuard™ Core — Financial Controls Intelligence · data-fit™ LLC</title>
+<meta name="description" content="Agentic GL controls monitoring for SOX 404 compliance, segregation of duties, and period-end integrity. Vendor-agnostic architecture tailored to your ERP environment. data-fit™ LLC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #0A1628;
+    background: #ffffff;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  sup {
+    font-size: 9px;
+    color: #1B4FD8;
+    font-weight: 700;
+    vertical-align: super;
+    line-height: 0;
+    margin-left: 1px;
+  }
+
+  .page { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #B8963E;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  hr { border: none; border-top: 1px solid #E2E8F0; margin: 3rem 0; }
+  .section-pad { padding: 0 0.5rem; }
+
+  /* ── COVER ── */
+  .cover {
+    background: #0A2463;
+    border-radius: 12px;
+    padding: 3.5rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .cover-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(184,150,62,.15);
+    border: 1px solid rgba(184,150,62,.28);
+    color: #D4A84B;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-pill::before {
+    content: '';
+    display: block;
+    width: 7px;
+    height: 7px;
+    background: #B8963E;
+    border-radius: 50%;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.22;
+    margin-bottom: .9rem;
+    max-width: 660px;
+  }
+
+  .cover .deck {
+    font-size: .9rem;
+    color: rgba(255,255,255,.65);
+    line-height: 1.75;
+    max-width: 580px;
+    margin-bottom: 2rem;
+  }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 1.5rem;
+  }
+
+  .cg-item { padding-right: 1.5rem; }
+
+  .cg-item:not(:last-child) {
+    border-right: 1px solid rgba(255,255,255,.1);
+    margin-right: 1.5rem;
+  }
+
+  .cg-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.35);
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  .cg-val {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,.88);
+    line-height: 1.45;
+  }
+
+  /* ── EXECUTIVE SUMMARY ── */
+  .es {
+    background: #F8F9FC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 2rem 2.25rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .es-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #B8963E;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .es-body { font-size: .88rem; color: #0A1628; line-height: 1.78; }
+  .es-body p + p { margin-top: .8rem; }
+
+  .finding {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  .fn {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #B0B8C4;
+    min-width: 44px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .ft { font-size: 12px; color: #64748B; line-height: 1.6; }
+  .ft strong { font-size: 13px; font-weight: 700; color: #0A2463; display: block; margin-bottom: 3px; }
+
+  /* ── SECTIONS ── */
+  .sec { margin-bottom: 2.75rem; }
+  .sec h2 { font-size: 1.3rem; font-weight: 700; color: #0A2463; margin-bottom: .4rem; }
+  .standfirst { font-size: .87rem; color: #64748B; line-height: 1.75; max-width: 680px; margin-bottom: 1.5rem; }
+
+  /* ── EDITORIAL STAT GRID ── */
+  .editorial-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 2.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .estat { display: flex; flex-direction: column; }
+
+  .estat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: #0A2463;
+    opacity: .22;
+    line-height: 1;
+    margin-bottom: .45rem;
+    letter-spacing: -.02em;
+  }
+
+  .estat-d { font-size: .83rem; color: #0A1628; line-height: 1.68; margin-bottom: .3rem; }
+  .estat-s { font-size: 10px; color: #94A3B8; font-style: italic; }
+
+  /* ── CONTROL FAILURE STACKED CARDS ── */
+  .ctlstack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.75rem; }
+
+  .ctlcard { display: flex; border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; }
+
+  .ctlcard-stripe { width: 4px; flex-shrink: 0; }
+  .ctlcard-stripe.critical { background: #A32D2D; }
+  .ctlcard-stripe.high     { background: #854F0B; }
+  .ctlcard-stripe.sys      { background: #185FA5; }
+
+  .ctlcard-body { padding: .9rem 1.15rem; flex: 1; }
+
+  .ctlcard-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .45rem;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ctlcard-title { font-size: 13px; font-weight: 700; color: #0A2463; }
+
+  .ctlcard-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+
+  .ctlcard-badge.sod { background: #EEEEF8; color: #2D2D8E; }
+  .ctlcard-badge.per { background: #FDF5E6; color: #633806; }
+  .ctlcard-badge.sys { background: #E6F1FB; color: #0C447C; }
+
+  .ctlcard-body p { font-size: 11.5px; color: #64748B; line-height: 1.62; margin-bottom: .5rem; }
+
+  .ctag { font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 4px; display: inline-block; }
+  .ctag.mat  { background: #FCEBEB; color: #A32D2D; }
+  .ctag.disc { background: #FAEEDA; color: #633806; }
+  .ctag.itgc { background: #E6F1FB; color: #0C447C; }
+
+  /* ── CRITICAL STAKEHOLDERS — TABBED ── */
+  .stakeholder-tabs {
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .tab-nav {
+    display: flex;
+    border-bottom: 1px solid #E2E8F0;
+    background: #F8F9FC;
+  }
+
+  .tab-btn {
+    padding: .8rem 1.4rem;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color .15s, border-color .15s, background .15s;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: #0A2463; }
+
+  .tab-btn.active {
+    color: #0A2463;
+    border-bottom-color: #0A2463;
+    background: #ffffff;
+  }
+
+  .tab-panel { display: none; background: #ffffff; }
+  .tab-panel.active { display: grid; grid-template-columns: 1fr 1fr; }
+
+  .tab-situation {
+    padding: 1.75rem 1.75rem 1.75rem 2rem;
+    border-right: 1px solid rgba(255,255,255,.1);
+    background: #0A2463;
+  }
+
+  .tab-situation-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.35);
+    margin-bottom: .85rem;
+    display: block;
+  }
+
+  .tab-situation p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: .95rem;
+    color: rgba(255,255,255,.82);
+    line-height: 1.78;
+  }
+
+  .tab-outcomes { padding: 1.75rem 2rem 1.75rem 1.75rem; }
+
+  .tab-outcomes-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #B8963E;
+    margin-bottom: .85rem;
+    display: block;
+  }
+
+  .tab-outcomes ul { padding-left: 14px; }
+
+  .tab-outcomes ul li {
+    font-size: 11.5px;
+    color: #0A1628;
+    line-height: 1.72;
+    margin-bottom: .5rem;
+  }
+
+  .tab-outcomes ul li::marker { color: #B8963E; }
+
+  /* ── SCENARIO TABLE ── */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+
+  .stbl { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 700px; }
+
+  .stbl th {
+    text-align: left;
+    padding: 7px 10px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #64748B;
+    border-bottom: 2px solid #0A2463;
+    background: #ffffff;
+    white-space: nowrap;
+  }
+
+  .stbl td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #E2E8F0;
+    vertical-align: top;
+    color: #0A1628;
+    line-height: 1.5;
+  }
+
+  .stbl tr:last-child td { border-bottom: none; }
+  .stbl tr:hover td { background: #F8F9FC; }
+
+  .sev { font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+  .sev.c { background: #FCEBEB; color: #A32D2D; }
+  .sev.h { background: #FAEEDA; color: #633806; }
+  .sev.m { background: #EAF3DE; color: #27500A; }
+  .sev.b { background: #E6F1FB; color: #0C447C; }
+
+  .code { font-family: 'Courier New', monospace; font-size: 10.5px; color: #1B4FD8; font-weight: 600; }
+  .reg  { font-size: 10.5px; color: #64748B; }
+  .con-c { font-size: 10.5px; color: #A32D2D; font-weight: 500; }
+  .con-h { font-size: 10.5px; color: #633806; font-weight: 500; }
+  .con-m { font-size: 10.5px; color: #27500A; font-weight: 500; }
+
+  /* ── FULL-WIDTH PULL QUOTE ── */
+  .pullq-full {
+    position: relative;
+    padding: 2.25rem 2.75rem 2rem;
+    background: #F8F9FC;
+    border-radius: 10px;
+    margin: 1.75rem 0;
+  }
+
+  .pullq-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5.5rem;
+    line-height: .72;
+    color: #0A2463;
+    opacity: .1;
+    position: absolute;
+    top: 1.25rem;
+    left: 1.75rem;
+    user-select: none;
+  }
+
+  .pullq-full p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.06rem;
+    color: #0A2463;
+    line-height: 1.74;
+    margin-bottom: .8rem;
+    position: relative;
+    z-index: 1;
+    padding-left: .5rem;
+  }
+
+  .pullq-full cite {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: #94A3B8;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding-left: .5rem;
+  }
+
+  /* ── METHOD CARDS ── */
+  .method { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+
+  .mc { background: #F8F9FC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1.1rem 1.2rem; }
+  .mc-n { font-size: 1.2rem; font-weight: 700; color: #B0B8C4; margin-bottom: 7px; }
+  .mc h3 { font-size: 12px; font-weight: 700; color: #0A2463; margin-bottom: 5px; }
+  .mc p  { font-size: 11.5px; color: #64748B; line-height: 1.55; }
+
+  /* ── ARCHITECTURE ── */
+  .arch {
+    background: #F8F9FC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 2rem 2.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .arch-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #B8963E;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .alayer { display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: center; margin-bottom: 7px; }
+
+  .atier {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #64748B;
+    text-align: right;
+    line-height: 1.3;
+  }
+
+  .abar {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 8px 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .abar span { font-size: 11px; color: #0A1628; }
+
+  .achip { font-size: 9.5px; font-weight: 600; background: #E6F1FB; color: #0C447C; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .achip.g { background: #FDF5E6; color: #854F0B; }
+
+  .aarrow { color: #CBD5E1; font-size: 13px; padding-left: 124px; margin-bottom: 2px; display: block; }
+
+  /* ── TAGS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 1.5rem; }
+  .tag { font-size: 10.5px; color: #1B4FD8; background: #E6F1FB; padding: 3px 11px; border-radius: 20px; font-weight: 600; }
+
+  /* ── VENDOR GRID ── */
+  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+
+  .vc { border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem 1.1rem; background: #ffffff; }
+  .vp { font-size: 12px; font-weight: 700; color: #0A2463; margin-bottom: 3px; }
+
+  .vs { font-size: 9.5px; font-weight: 700; letter-spacing: .05em; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-bottom: 7px; }
+  .vs.s { background: #F1EFE8; color: #5F5E5A; }
+  .vs.p { background: #E6F1FB; color: #185FA5; }
+  .vs.i { background: #FDF5E6; color: #854F0B; }
+
+  .vl { font-size: 10.5px; color: #64748B; line-height: 1.55; }
+  .vi { font-size: 9.5px; color: #B8963E; font-weight: 600; margin-top: 6px; padding-top: 6px; border-top: 1px solid #E2E8F0; }
+
+  /* ── CREDENTIALS ── */
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+
+  .cc { border: 1px solid #E2E8F0; border-radius: 8px; padding: 1.1rem 1.2rem; background: #ffffff; }
+  .cc-eyebrow { font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #B8963E; margin-bottom: 7px; display: block; }
+  .cc h3 { font-size: 12px; font-weight: 700; color: #0A2463; margin-bottom: 5px; }
+  .cc p  { font-size: 11.5px; color: #64748B; line-height: 1.6; }
+
+  .certs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .cert { font-size: 10px; background: #F8F9FC; border: 1px solid #E2E8F0; padding: 2px 8px; border-radius: 4px; color: #0A1628; font-weight: 500; }
+
+  /* ── CTA ── */
+  .cta-block {
+    background: #F8F9FC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 2.25rem;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .cta-block h3 { font-size: 1.1rem; font-weight: 700; color: #0A2463; margin-bottom: .4rem; }
+  .cta-block p  { font-size: 12px; color: #64748B; margin-bottom: 1.25rem; max-width: 460px; margin-left: auto; margin-right: auto; line-height: 1.65; }
+
+  .btn {
+    display: inline-block;
+    background: #0A2463;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 6px;
+    margin: 0 5px;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+
+  .btn:hover { opacity: .88; }
+  .btn.o { background: transparent; color: #0A2463; border: 1.5px solid #0A2463; }
+
+  /* ── REFERENCES ── */
+  .refs { padding-top: 1.5rem; border-top: 2px solid #E2E8F0; }
+
+  .refs-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #64748B;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .refs ol { padding-left: 18px; }
+  .refs ol li { font-size: 10.5px; color: #64748B; line-height: 1.65; margin-bottom: 5px; }
+  .refs ol li em { font-style: italic; }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #E2E8F0;
+    font-size: 11px;
+    color: #94A3B8;
+    text-align: center;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .cover { padding: 2rem 1.5rem; }
+    .cover h1 { font-size: 1.7rem; }
+    .cover-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .cg-item:not(:last-child) { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 1rem; margin-right: 0; }
+    .tab-panel.active { grid-template-columns: 1fr; }
+    .tab-situation { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .editorial-stats { grid-template-columns: 1fr; gap: 1.5rem; }
+    .method, .vgrid, .cgrid { grid-template-columns: 1fr; }
+    .es { padding: 1.25rem; }
+    .alayer { grid-template-columns: 80px 1fr; }
+    .aarrow { padding-left: 94px; }
+    .tab-btn { padding: .6rem .75rem; font-size: 10.5px; }
+    .estat-n { font-size: 3.5rem; }
+    .pullq-full { padding: 1.5rem; }
+    .pullq-full p { padding-left: 0; font-size: .92rem; }
+  }
+
+  /* ── NAV ── */
+  .df-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #E2E8F0;height:80px;display:flex;align-items:center}
+  .df-nav-inner{max-width:1160px;margin:0 auto;padding:0 32px;width:100%;display:flex;align-items:center;justify-content:space-between}
+  .df-nav-logo{display:flex;align-items:center;gap:13px;text-decoration:none}
+  .df-nav-logo-mark{width:56px;height:56px;background:#0A2463;border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}.df-nav-logo-mark::before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);width:14px;height:11px;background:linear-gradient(#F0EDE6,#F0EDE6) 0 0/14px 2px no-repeat,linear-gradient(#F0EDE6,#F0EDE6) 0 4.5px/9px 2px no-repeat,linear-gradient(#F0EDE6,#F0EDE6) 0 9px/6px 2px no-repeat}.df-nav-logo-mark::after{content:'df';font-family:Georgia,serif;font-style:italic;font-size:22px;font-weight:700;color:#F0EDE6;letter-spacing:-.02em;position:absolute;right:7px;top:50%;transform:translateY(-50%);line-height:1}
+  .df-nav-logo-text{display:flex;flex-direction:column;gap:5px}.df-nav-logo-word{font-family:'Inter',sans-serif;font-size:26px;font-weight:700;color:#0A2463;letter-spacing:-.02em;line-height:1}.df-nav-logo-tagline{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#B8963E;letter-spacing:.04em;line-height:1}
+  .df-nav-logo-word span{color:#0A2463}
+  .df-nav-links{display:flex;align-items:center;gap:28px}
+  .df-nav-links a{font-size:13.5px;font-weight:500;color:#64748B;text-decoration:none;transition:color .15s}
+  .df-nav-links a:hover{color:#0A2463}
+  .df-nav-cta{font-size:13px;font-weight:600;color:#0A2463;border:1.5px solid #0A2463;border-radius:8px;padding:7px 18px;text-decoration:none;transition:all .15s}
+  .df-nav-cta:hover{background:#0A2463;color:#fff}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="df-nav">
+  <div class="df-nav-inner">
+    <a href="https://www.data-fit.com" class="df-nav-logo">
+      <div class="df-nav-logo-mark"></div>
+      <div class="df-nav-logo-text"><span class="df-nav-logo-word">data<span style="color:#0A2463">-</span>fit</span><span class="df-nav-logo-tagline">Decision Intelligence Consulting</span></div>
+    </a>
+    <div class="df-nav-links">
+      <a href="https://www.data-fit.com">← data-fit.com</a>
+      <a href="https://www.data-fit.com/#contact" class="df-nav-cta">Engage →</a>
+    </div>
+  </div>
+</nav>
+<div class="page">
+
+  <!-- 1. COVER -->
+  <div class="cover">
+    <div class="cover-pill">Methodology proof · Financial controls intelligence</div>
+    <h1>Agentic controls monitoring for every posted GL transaction.</h1>
+    <p class="deck">SOX 404. Segregation of duties. Period-end manipulation. System account abuse. Each control failure has a distinct signal, a distinct regulatory consequence, and a distinct remediation path. FinGuard™ Core evaluates every GL transaction against a COSO-grounded rule library — in real time, with a complete audit trail, and with the escalation controls that CFOs and external auditors require.</p>
+    <div class="cover-grid">
+      <div class="cg-item">
+        <span class="cg-label">Financial exposure</span>
+        <span class="cg-val">Organizations with material weaknesses trade at a 7–10% equity discount and face median remediation costs of $4.4M per restatement<sup style="color:#0A2463">1,2</sup></span>
+      </div>
+      <div class="cg-item">
+        <span class="cg-label">Control scenarios modeled</span>
+        <span class="cg-val">7 — SoD violations · terminated access · MFA bypass · period-end manipulation · split structuring · off-hours patterns · system account abuse</span>
+      </div>
+      <div class="cg-item">
+        <span class="cg-label">Solution tailored to your stack</span>
+        <span class="cg-val">IBM · GCP · AWS · Azure · Snowflake · Databricks — detection logic invariant, infrastructure adapted to your ERP environment</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. EXECUTIVE SUMMARY -->
+  <div class="es">
+    <span class="es-label">Executive summary</span>
+    <div class="es-body">
+      <p>The PCAOB reported that 35% of audits reviewed in 2023 contained deficiencies in internal control testing — the highest rate in a decade, with internal control over financial reporting the leading deficiency category for the third consecutive year.<sup>3</sup> The Association of Certified Fraud Examiners estimates organizations lose 5% of annual revenue to occupational fraud, with financial statement fraud producing median losses of $766,000 per scheme and a median detection lag of 16 months.<sup>4</sup> More than half of all asset misappropriation schemes are executed through the general ledger — the same system that ERP platforms treat as an unquestioned record of truth.</p>
+      <p>Existing controls are largely designed as period-end reviews: a human or a rules engine examines transactions after the fact, against thresholds set at implementation and rarely revisited. FinGuard™ Core replaces that model with continuous, event-driven monitoring. Every GL posting triggers an ML anomaly score, followed by a three-agent AI investigation pipeline that classifies the exception, assesses materiality against configurable thresholds, and routes to the appropriate control owner — with a complete audit trail on every decision, before the period closes.</p>
+    </div>
+    <div class="finding">
+      <div class="fn">01</div>
+      <div class="ft"><strong>The detection gap is timing, not coverage.</strong> Most SOX 404 controls identify exceptions after the period closes — when remediation is reactive and restatement risk is already present. Real-time GL monitoring moves detection from post-period review to intra-period intervention, while evidence is still available and transactions can still be reversed.</div>
+    </div>
+    <div class="finding">
+      <div class="fn">02</div>
+      <div class="ft"><strong>Every exception maps to a named COSO principle and regulatory citation.</strong> Each detection scenario traces directly to the governance framework that mandates it — creating a fully citable exception record for audit committee discussions and external auditor review.</div>
+    </div>
+    <div class="finding">
+      <div class="fn">03</div>
+      <div class="ft"><strong>The solution is shaped by the client's ERP environment — not the other way around.</strong> FinGuard™ Core operates alongside SAP, Oracle, or any ERP that exposes GL transaction events. Platform selection follows from the problem — never before it.</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 3. THE PROBLEM -->
+  <div class="sec section-pad">
+    <span class="eyebrow">The problem</span>
+    <h2>Three control failure categories. One monitoring gap.</h2>
+    <p class="standfirst">GL fraud and control failures concentrate in three structural areas: access and segregation failures, period-end behavioral anomalies, and system-level integrity events. Traditional ERP controls address each retrospectively and in isolation. The monitoring gap is real-time detection across all three simultaneously — before the period closes, while evidence is still available and remediation is still possible.</p>
+
+    <div class="editorial-stats">
+      <div class="estat">
+        <div class="estat-n">5%</div>
+        <div class="estat-d">Estimated annual revenue loss to occupational fraud. Financial statement fraud schemes produce median losses of <strong>$766,000</strong> — with a median detection lag of <strong>16 months</strong>, more than a full fiscal year after the control failure began.<sup>4</sup></div>
+        <div class="estat-s">ACFE Report to the Nations, 2024</div>
+      </div>
+      <div class="estat">
+        <div class="estat-n">35%</div>
+        <div class="estat-d">PCAOB audit deficiency rate in 2023 — the highest in a decade. Internal control over financial reporting was the leading deficiency category for the third consecutive year, cited across all firm sizes and geographies in Part I.A findings.<sup>3</sup></div>
+        <div class="estat-s">PCAOB 2023 Annual Inspection Findings Report</div>
+      </div>
+      <div class="estat">
+        <div class="estat-n">$4.4M</div>
+        <div class="estat-d">Median direct cost of a financial restatement — excluding equity discount, litigation exposure, and executive accountability consequences under SOX Section 304 clawback provisions. Organizations with disclosed material weaknesses trade at a sustained <strong>7–10% equity discount</strong>.<sup>1,2</sup></div>
+        <div class="estat-s">Audit Analytics · Financial Restatements Study, 2023</div>
+      </div>
+      <div class="estat">
+        <div class="estat-n">38%</div>
+        <div class="estat-d">Proportion of asset misappropriation schemes involving an employee who circumvented access controls that existed on paper — controls present in policy documentation but never monitored continuously in the system that executes the transactions.<sup>4</sup></div>
+        <div class="estat-s">ACFE Report to the Nations, 2024</div>
+      </div>
+    </div>
+
+    <div class="ctlstack">
+      <div class="ctlcard">
+        <div class="ctlcard-stripe critical"></div>
+        <div class="ctlcard-body">
+          <div class="ctlcard-head">
+            <span class="ctlcard-title">Access &amp; segregation failures</span>
+            <span class="ctlcard-badge sod">COSO · Control Environment</span>
+          </div>
+          <p>Segregation of duties violations — the same user posting and approving a transaction — are the single most common SOX 404 material weakness finding. Terminated employee access persisting beyond offboarding, and MFA bypassed on privileged accounts, are the compounding failure modes. The ACFE finds 38% of asset misappropriation schemes involve access controls that existed on paper but were never monitored in real time. Detection in these cases averages 12 months from first occurrence.<sup>4</sup></p>
+          <span class="ctag mat">SOX 404 material weakness risk · PCAOB AS 2201</span>
+        </div>
+      </div>
+      <div class="ctlcard">
+        <div class="ctlcard-stripe high"></div>
+        <div class="ctlcard-body">
+          <div class="ctlcard-head">
+            <span class="ctlcard-title">Period-end behavioral anomalies</span>
+            <span class="ctlcard-badge per">SEC · Earnings integrity</span>
+          </div>
+          <p>Manual journal entries posted in the final days before period close are the primary vehicle for earnings management and revenue recognition manipulation. Split postings structured below individual approval thresholds and off-hours postings outside documented business controls are the operational signatures of period-end pressure. SEC Staff Accounting Bulletin 99 defines the materiality framework that governs how these events must be assessed and disclosed.<sup>5</sup></p>
+          <span class="ctag disc">Restatement exposure · SEC inquiry trigger · PCAOB AS 2401</span>
+        </div>
+      </div>
+      <div class="ctlcard">
+        <div class="ctlcard-stripe sys"></div>
+        <div class="ctlcard-body">
+          <div class="ctlcard-head">
+            <span class="ctlcard-title">System-level integrity events</span>
+            <span class="ctlcard-badge sys">PCAOB · IT General Controls</span>
+          </div>
+          <p>System account postings outside authorized maintenance windows are the primary indicator of unauthorized ERP configuration access or privilege escalation. An ERP configuration change on the same day as an unusual posting is a compounded ITGC signal — a pattern no period-end review detects until the damage is done. PCAOB AS 2201 requires documented and tested controls over system access and change management at every ICFR audit.<sup>6</sup></p>
+          <span class="ctag itgc">ITGC deficiency · PCAOB AS 2201</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 4. CRITICAL STAKEHOLDERS -->
+  <div class="sec section-pad">
+    <span class="eyebrow">Critical stakeholders</span>
+    <h2>Select your role. Read your reality.</h2>
+    <p class="standfirst">FinGuard™ Core is built for three distinct buyers — each with a different problem, a different vocabulary, and a different definition of success. The detection logic is the same for all three. What changes is what it means for your specific function and your specific risk exposure.</p>
+
+    <div class="stakeholder-tabs">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab(this,'cfo')">CFO / Controller</button>
+        <button class="tab-btn" onclick="switchTab(this,'cae')">Chief Audit Executive</button>
+        <button class="tab-btn" onclick="switchTab(this,'cio')">CIO / CTO</button>
+      </div>
+
+      <div id="tab-cfo" class="tab-panel active">
+        <div class="tab-situation">
+          <span class="tab-situation-label">The situation</span>
+          <p>Your external auditor identifies control exceptions after the period closes. By then, remediation is reactive, restatement risk is already present, and the audit committee conversation is harder than it needed to be. Your ERP tells you what was posted. It does not tell you whether it should have been — and it certainly does not tell you in time to act.</p>
+        </div>
+        <div class="tab-outcomes">
+          <span class="tab-outcomes-label">What you get</span>
+          <ul>
+            <li>Every exception carries a materiality rating — IMMATERIAL, SIGNIFICANT, or MATERIAL — assessed against your configurable dollar thresholds, not a system default that cannot reflect your business reality</li>
+            <li>Exception memos structured for audit committee presentation: materiality judgment, COSO principle, regulatory citation, and recommended disposition — not a raw score requiring separate interpretation</li>
+            <li>MATERIAL exceptions auto-escalated with a running SLA clock and a documented owner — no exception reaches the close without a tracked disposition your external auditor can review</li>
+            <li>Full audit trail satisfies external auditor inquiry and PCAOB inspection requirements on every exception, every cycle, without additional documentation effort at period-end</li>
+            <li>Restatement exposure quantified per exception: affected period, control owner, remediation status — available mid-cycle, not assembled under pressure when the auditors arrive</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="tab-cae" class="tab-panel">
+        <div class="tab-situation">
+          <span class="tab-situation-label">The situation</span>
+          <p>You are assembling audit evidence under period-end pressure, from systems that were not designed to produce it continuously. PCAOB deficiency rates are at a decade high. Every finding your team misses is a finding your external auditor surfaces instead — and the documentation you need to respond was never captured at the point of detection. You are always one step behind the evidence.</p>
+        </div>
+        <div class="tab-outcomes">
+          <span class="tab-outcomes-label">What you get</span>
+          <ul>
+            <li>Detection across all seven primary SOX 404 control failure categories simultaneously — SoD, terminated access, MFA bypass, period-end MJE, split structuring, off-hours, and system account — in a single continuous layer, not seven separate point tools</li>
+            <li>Every exception tagged to its COSO principle and named regulatory citation at the point of detection — audit evidence ready when the exception surfaces, not assembled retrospectively under time pressure</li>
+             <li>Full agent reasoning chain per exception: classification rationale, materiality basis, and routing decision — structured for audit committee and external auditor review</li>
+            <li>Exception disposition history — SLA compliance, owner assignment, escalation path, final decision — constitutes a continuous monitoring record that directly satisfies PCAOB AS 2201 documentation requirements</li>
+            <li>False positive rate measured and reported at the individual rule level — precision treated as a first-class control quality metric, not discovered late when audit teams begin reviewing the flagged exception queue</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="tab-cio" class="tab-panel">
+        <div class="tab-situation">
+          <span class="tab-situation-label">The situation</span>
+          <p>Your ERP is your GL system of record. It is not a controls monitoring system. The gap between what was posted and whether it should have been posted lives in spreadsheets, manual reviews, and audit support tickets that pull your engineering team away from everything else. You need a monitoring layer that sits between the GL and the dashboard — one that adapts to the infrastructure you already have, without requiring your team to maintain it every time the auditors ask a new question.</p>
+        </div>
+        <div class="tab-outcomes">
+          <span class="tab-outcomes-label">What you get</span>
+          <ul>
+            <li>Detection logic fully separable from ERP infrastructure — operates alongside SAP, Oracle, or any system that exposes GL events via standard database triggers, with no ERP modification required</li>
+            <li>Each architectural layer adapts to your existing platform independently: event trigger, ML serving, orchestration, and dashboard each have named enterprise-grade alternatives across IBM, GCP, Azure, AWS, Snowflake, and Databricks</li>
+            <li>Materiality thresholds, SLA hours, exception ownership, and LLM model selection are all runtime-configurable without code changes or redeployment — your controls team adjusts operational parameters, not your engineering team</li>
+            <li>Three LLM options at runtime — Claude Haiku, GPT-4o Mini, Llama 3.1 — model selection does not affect detection logic, rule library, or audit trail structure</li>
+            <li>REST API endpoint enables integration with existing GRC platforms, SIEM systems, or audit management tools — no platform migration, no middleware development, no ERP customization required</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 6. METHODOLOGY -->
+  <div class="sec section-pad">
+    <span class="eyebrow">Methodology</span>
+    <h2>Detection logic built from regulatory reality — not generic anomaly scoring.</h2>
+    <p class="standfirst">Most financial controls demonstrations use threshold violation rules as a proxy for detection intelligence. FinGuard™ Core inverts that sequence: each control scenario was defined first — against COSO principles, PCAOB inspection findings, and SEC enforcement patterns — and the ML layer was built to reproduce those signals precisely, in a running system your auditors can interrogate directly.</p>
+
+    <div class="method">
+      <div class="mc">
+        <div class="mc-n">01</div>
+        <h3>COSO-grounded rule library</h3>
+        <p>Each exception maps directly to a COSO framework principle — Control Environment, Risk Assessment, Control Activities, or Monitoring Activities. Every detection signal traces to the governance layer that mandates it, not derived from post-hoc pattern matching on historical data alone.</p>
+      </div>
+      <div class="mc">
+        <div class="mc-n">02</div>
+        <h3>Regulatory-cited exception signals</h3>
+        <p>Every exception surfaced by the agent pipeline maps directly to the regulatory framework that governs it — COSO, PCAOB, or SEC. Each exception is citable in an audit committee discussion, an external auditor inquiry, or a regulatory response without additional documentation effort.</p>
+      </div>
+      <div class="mc">
+        <div class="mc-n">03</div>
+        <h3>Materiality judgment — not just flagging</h3>
+        <p>Every exception carries a materiality rating — IMMATERIAL, SIGNIFICANT, or MATERIAL — against configurable thresholds. The agent pipeline produces a structured exception memo with materiality context, SLA ownership, and escalation recommendation. Output an audit committee can act on — not a score that requires separate interpretation.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 8. PLATFORM EXPERTISE -->
+  <div class="sec section-pad">
+    <span class="eyebrow">Platform expertise</span>
+    <h2>Built for your environment. Proven on every major platform.</h2>
+    <p class="standfirst">data-fit™ LLC's relationships with IBM, GCP, Snowflake, Azure, AWS, and Databricks are not a preferred-vendor list — they are a depth-of-expertise inventory. Each engagement begins with your ERP environment, your existing infrastructure, and your control framework. Platform selection follows from the problem — not before it. Broad platform relationships mean proven, enterprise-grade components are available for whatever that conclusion demands.</p>
+
+    <div class="vgrid">
+      <div class="vc">
+        <div class="vp">IBM</div>
+        <span class="vs s">Silver partner</span>
+        <div class="vl">ML: watsonx AutoAI · Agents: Orchestrate · LLM: Granite · Governance: OpenPages · Audit: wx.governance</div>
+        <div class="vi">COSO rule library · audit trail · exception routing: invariant</div>
+      </div>
+      <div class="vc">
+        <div class="vp">Google Cloud</div>
+        <span class="vs p">Partner</span>
+        <div class="vl">ML: Vertex AutoML · LLM: Gemini · Dashboard: Looker · Stream: Pub/Sub · Registry: Vertex ML Metadata</div>
+        <div class="vi">COSO rule library · audit trail · exception routing: invariant</div>
+      </div>
+      <div class="vc">
+        <div class="vp">Snowflake</div>
+        <span class="vs p">Partner</span>
+        <div class="vl">ML: Cortex ML · Stream: Snowpipe · Dashboard: Streamlit in Snowflake · Governance: Horizon</div>
+        <div class="vi">COSO rule library · audit trail · exception routing: invariant</div>
+      </div>
+      <div class="vc">
+        <div class="vp">Microsoft Azure</div>
+        <span class="vs i">In progress</span>
+        <div class="vl">ML: Azure AutoML · Agents: AI Foundry · LLM: GPT-4o · Stream: Event Hub · Governance: Purview</div>
+        <div class="vi">COSO rule library · audit trail · exception routing: invariant</div>
+      </div>
+      <div class="vc">
+        <div class="vp">Amazon Web Services</div>
+        <span class="vs i">In progress</span>
+        <div class="vl">ML: SageMaker · Agents: Step Functions + Bedrock · LLM: Claude · Stream: Kinesis · Dashboard: QuickSight</div>
+        <div class="vi">COSO rule library · audit trail · exception routing: invariant</div>
+      </div>
+      <div class="vc">
+        <div class="vp">Databricks</div>
+        <span class="vs i">In progress</span>
+        <div class="vl">ML: MLflow on Databricks · Stream: Delta Live Tables · LLM: DBRX · Catalog: Unity Catalog</div>
+        <div class="vi">COSO rule library · audit trail · exception routing: invariant</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 9. WHY DATA-FIT -->
+  <div class="sec section-pad">
+    <span class="eyebrow">Why <span style="text-transform:none">data-fit™ LLC</span></span>
+    <h2>The basis for domain credibility and technical trust.</h2>
+    <p class="standfirst">Financial controls monitoring at this level requires confidence in both accounting domain understanding and engineering execution. The following credentials substantiate both — for the audience that will ask.</p>
+
+    <div class="cgrid">
+      <div class="cc">
+        <span class="cc-eyebrow">Domain foundation</span>
+        <h3>Finance-native problem framing</h3>
+        <p>Built by a practitioner with corporate FP&amp;A, financial strategy, and M&amp;A experience. The system was designed by someone who understands how GL control failures reach the audit committee, how a CFO's materiality judgment differs from an auditor's finding classification, and how a SOX 404 material weakness translates to equity discount and remediation cost — not just a compliance checkbox to resolve before the next filing deadline.</p>
+      </div>
+      <div class="cc">
+        <span class="cc-eyebrow">Regulatory discipline</span>
+        <h3>Every exception is citable at the source</h3>
+         <p>Every exception surfaced by the system maps to the regulatory framework that governs it — COSO, PCAOB, or SEC — and is citable in an audit committee discussion or external auditor inquiry without additional documentation effort.</p>
+      </div>
+      <div class="cc">
+        <span class="cc-eyebrow">Technical credentials</span>
+        <h3>Multi-platform certified across every engagement target</h3>
+        <p>Each platform engagement is grounded in platform-native certification — not generic cloud familiarity.</p>
+        <div class="certs">
+          <span class="cert">AWS Architect</span>
+          <span class="cert">AWS ML Specialty</span>
+          <span class="cert">Azure Data Engineer</span>
+          <span class="cert">Azure AI Engineer</span>
+          <span class="cert">GCP Data Engineer</span>
+          <span class="cert">GCP ML Engineer</span>
+          <span class="cert">IBM Data Science</span>
+          <span class="cert">IBM AI Engineer</span>
+          <span class="cert">Databricks Data Eng</span>
+          <span class="cert">Snowflake SnowPro</span>
+        </div>
+      </div>
+      <div class="cc">
+        <span class="cc-eyebrow">Build standard</span>
+        <h3>Production-pattern throughout</h3>
+         <p>Production-grade engineering standards applied throughout — resilient event handling, full observability, and model versioning. Every design decision is made to hold up under auditor and enterprise architect review.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. CTA -->
+  <div class="cta-block">
+    <h3>Engage on your specific control environment.</h3>
+    <p>Every initial conversation is structured around your ERP environment, your current SOX 404 scope, and your existing audit infrastructure. Platform selection follows from that analysis — not before it.</p>
+    <a class="btn" href="#contact">Request a scenario walkthrough →</a>
+    <a class="btn o" href="#contact">Explore a platform configuration →</a>
+  </div>
+
+  <!-- REFERENCES -->
+  <div class="refs section-pad">
+    <span class="refs-title">References</span>
+    <ol>
+      <li>Leuz, C., Nanda, D., &amp; Wysocki, P.D. "Earnings management and investor protection: an international comparison." <em>Journal of Financial Economics,</em> 69(3), 505–527. 2003. Equity discount range confirmed in subsequent meta-analyses through 2022.</li>
+      <li>Audit Analytics. <em>Financial Restatements: A Twenty-Year Comparison.</em> 2023 Edition. auditanalytics.com — median direct restatement cost and equity discount analysis.</li>
+      <li>Public Company Accounting Oversight Board. <em>2023 Annual Report on the PCAOB's Oversight of Auditors.</em> Released 2024. PCAOB.org — inspection deficiency rate and ICFR finding category analysis.</li>
+      <li>Association of Certified Fraud Examiners. <em>Report to the Nations: 2024 Global Study on Occupational Fraud and Abuse.</em> acfe.com — 5% revenue loss estimate, financial statement fraud median loss and detection lag, access control circumvention rate, terminated employee loss figures, privileged access abuse prevalence.</li>
+      <li>Securities and Exchange Commission. <em>Staff Accounting Bulletin No. 99: Materiality.</em> August 12, 1999. SEC.gov — materiality framework for financial reporting and period-end journal entry assessment.</li>
+      <li>Public Company Accounting Oversight Board. <em>Auditing Standard No. 2201: An Audit of Internal Control Over Financial Reporting That Is Integrated with An Audit of Financial Statements.</em> PCAOB.org — IT General Controls requirements, SoD provisions §28, system account change management §14.</li>
+      <li>Sarbanes-Oxley Act of 2002. Section 404 — Management Assessment of Internal Controls. congress.gov — access control, authorization, and segregation of duties requirements.</li>
+      <li>Public Company Accounting Oversight Board. <em>Auditing Standard No. 2401: Consideration of Fraud in a Financial Statement Audit.</em> PCAOB.org — period-end journal entry fraud risk assessment requirements.</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    © data-fit LLC · www.data-fit.com
+  </div>
+
+</div>
+
+<script>
+  function switchTab(btn, id) {
+    var nav = btn.parentElement;
+    var panels = btn.closest('.stakeholder-tabs').querySelectorAll('.tab-panel');
+    nav.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    panels.forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+</script>
+
+
+<footer style="background:#F8F9FC;border-top:1px solid #E2E8F0;padding:2rem;text-align:center;margin-top:3rem;">
+  <p style="font-size:10.5px;color:#94A3B8;line-height:1.7;max-width:760px;margin:0 auto;">
+    FinGuard™ and data-fit™ are common law trademarks of data-fit LLC. All rights reserved.<br>
+    <span style="display:inline-block;margin-top:4px;">© data-fit LLC · <a href="https://www.data-fit.com" style="color:#94A3B8;">www.data-fit.com</a></span>
+  </p>
+</footer>
+</body>
+</html>
